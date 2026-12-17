@@ -203,7 +203,7 @@ async def mcp_sse_endpoint(request: Request) -> Response:
                 del active_connections[connection_id]
 
     return StreamingResponse(
-        event_stream(),
+        event_stream(),  # type: ignore[arg-type]
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
