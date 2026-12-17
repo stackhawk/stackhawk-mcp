@@ -39,6 +39,11 @@ logging.basicConfig(
 logger = logging.getLogger("stackhawk-mcp")
 
 STACKHAWK_MCP_VERSION = __version__
+MAINTENANCE_NOTICE = (
+    "WARNING: stackhawk-mcp active maintenance and new releases end 30 days after this "
+    "notice release is published; existing installations and access remain available. "
+    "See https://docs.stackhawk.com/ai-security/agent-skills/ for current workflows."
+)
 
 
 def debug_print(message: str) -> None:
@@ -1609,6 +1614,7 @@ class StackHawkMCPServer:
 
 async def main() -> None:
     """Main entry point"""
+    print(MAINTENANCE_NOTICE, file=sys.stderr, flush=True)
     debug_print("=== StackHawk MCP Server Starting ===")
 
     import os

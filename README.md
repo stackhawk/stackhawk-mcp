@@ -1,5 +1,7 @@
 # StackHawk MCP Server
 
+> **Maintenance notice:** Active maintenance and new releases of `stackhawk-mcp` will end 30 days after this notice release is published. Existing installations and access remain available. For current StackHawk workflows, see the [hawk CLI and Agent Skills Plugin](https://docs.stackhawk.com/ai-security/agent-skills/). These are migration guidance, not a one-for-one replacement for every MCP tool.
+
 **Current Version: 1.2.5**
 _Requires Python 3.10 or higher_
 
@@ -73,6 +75,7 @@ python -m stackhawk_mcp.server
 ```bash
 python -m stackhawk_mcp.http_server
 ```
+The HTTP server listens on `127.0.0.1:8080` so it is accessible only on the machine where it runs. The Docker image starts the stdio server; it does not expose an HTTP port.
 
 ### Running Tests
 ```bash
@@ -139,7 +142,8 @@ StackHawk MCP can be used as a tool provider for AI coding assistants and LLM-po
 
 #### OpenAI, Anthropic, and Other LLMs
 - **Setup:**
-  - Deploy the MCP HTTP server and expose it to your LLM system (local or cloud).
+  - Start the MCP HTTP server on the machine that has your StackHawk API key.
+  - For a client on another machine, use an authenticated SSH tunnel to the server's loopback listener: `ssh -N -L 8080:127.0.0.1:8080 user@server`. Point the client at `http://127.0.0.1:8080/mcp` on its own machine. Use a different local port if 8080 is already in use.
   - Use the LLM's tool-calling or function-calling API to connect to the MCP endpoint.
   - Pass the required arguments (e.g., org_id, yaml_content) as specified in the tool schemas.
 - **Example API Call:**
@@ -158,7 +162,7 @@ StackHawk MCP can be used as a tool provider for AI coding assistants and LLM-po
 
 #### IDEs like Windsurf
 - **Setup:**
-  - Add StackHawk MCP as a tool provider or extension in your IDE, pointing to the local or remote MCP server endpoint.
+  - Add StackHawk MCP as a tool provider or extension in your IDE, pointing to the local endpoint or to a local port forwarded over an authenticated tunnel.
   - Configure environment variables as needed.
 - **Usage:**
   - Invoke setup, scanning, validation, and triage tools directly from the IDE's command palette or tool integration panel.

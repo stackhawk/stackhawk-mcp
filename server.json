@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "com.stackhawk/stackhawk",
-  "description": "An MCP server that provides interaction with StackHawk's security scanning platform.",
+  "description": "Maintenance notice: active maintenance and new releases of this MCP server end 30 days after the notice release is published. Existing installations and access remain available. For current workflows, see the hawk CLI and Agent Skills Plugin at https://docs.stackhawk.com/ai-security/agent-skills/.",
   "repository": {
     "url": "https://github.com/stackhawk/stackhawk-mcp",
     "source": "github"
