@@ -1,9 +1,9 @@
 {
   "name": "stackhawk-mcp",
-  "description": "StackHawk MCP Server for security testing, analytics, YAML validation, and vulnerability management.",
+  "description": "Maintenance notice: active maintenance and new releases end 30 days after the notice release is published. Existing installations and access remain available. For current workflows, see the hawk CLI and Agent Skills Plugin at https://docs.stackhawk.com/ai-security/agent-skills/.",
   "version": "1.2.5",
   "author": "StackHawk",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "homepage": "https://github.com/stackhawk/stackhawk-mcp",
   "entrypoints": [
     {
@@ -17,7 +17,7 @@
     {
       "type": "http",
       "command": "uvicorn",
-      "args": ["stackhawk_mcp.http_server:app", "--host", "0.0.0.0", "--port", "8080"],
+      "args": ["stackhawk_mcp.http_server:app", "--host", "127.0.0.1", "--port", "8080"],
       "env": {
         "STACKHAWK_API_KEY": "${env:STACKHAWK_API_KEY}"
       },
@@ -28,10 +28,9 @@
       "image": "stackhawk/stackhawk-mcp:latest",
       "env": {
         "STACKHAWK_API_KEY": "${env:STACKHAWK_API_KEY}"
-      },
-      "ports": [8080]
+      }
     }
   ],
   "tags": ["security", "yaml", "testing", "vulnerability", "stackhawk", "mcp"],
   "protocols": ["mcp", "http"]
-} 
+}

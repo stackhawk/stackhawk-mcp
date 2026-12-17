@@ -1,14 +1,16 @@
 import os
 import json
+import sys
 import uuid
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 import asyncio
-from stackhawk_mcp.server import StackHawkMCPServer
+from stackhawk_mcp.server import MAINTENANCE_NOTICE, StackHawkMCPServer
 from stackhawk_mcp import __version__
 
+print(MAINTENANCE_NOTICE, file=sys.stderr, flush=True)
 app = FastAPI()
 
 # Add CORS middleware
@@ -28,7 +30,7 @@ BASE_URL = os.environ.get("STACKHAWK_BASE_URL", "https://api.stackhawk.com")
 mcp_server = StackHawkMCPServer(api_key=API_KEY, base_url=BASE_URL)
 
 # Store active SSE connections
-active_connections = {}
+active_connections: dict[str, bool] = {}
 
 
 def create_jsonrpc_response(id_value: object, result: object = None, error: object = None) -> dict:
@@ -201,7 +203,7 @@ async def mcp_sse_endpoint(request: Request) -> Response:
                 del active_connections[connection_id]
 
     return StreamingResponse(
-        event_stream(),
+        event_stream(),  # type: ignore[arg-type]
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
@@ -243,4 +245,4 @@ async def root_post() -> JSONResponse:
 
 
 if __name__ == "__main__":
-    uvicorn.run("stackhawk_mcp.http_server:app", host="0.0.0.0", port=8080, reload=True)
+    uvicorn.run("stackhawk_mcp.http_server:app", host="127.0.0.1", port=8080, reload=True)
