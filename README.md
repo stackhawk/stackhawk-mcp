@@ -72,8 +72,15 @@ python -m stackhawk_mcp.server
 ```
 
 ### Running the HTTP Server (FastAPI)
+Install the optional HTTP dependencies in the Python environment that runs the server or the desktop HTTP entrypoint:
 ```bash
+pip install 'stackhawk-mcp[http]'
+# From a local checkout: pip install '.[http]'
 python -m stackhawk_mcp.http_server
+```
+Alternatively, with uv, install the HTTP extra and start the server in one command:
+```bash
+uv run --no-project --with 'stackhawk-mcp[http]' python -m stackhawk_mcp.http_server
 ```
 The HTTP server listens on `127.0.0.1:8080` so it is accessible only on the machine where it runs. The Docker image starts the stdio server; it does not expose an HTTP port.
 
