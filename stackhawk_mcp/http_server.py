@@ -7,7 +7,6 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 import asyncio
-from typing import AsyncIterator
 from stackhawk_mcp.server import MAINTENANCE_NOTICE, StackHawkMCPServer
 from stackhawk_mcp import __version__
 
@@ -191,13 +190,12 @@ async def mcp_sse_endpoint(request: Request) -> Response:
     connection_id = str(uuid.uuid4())
     active_connections[connection_id] = True
 
-    async def event_stream() -> AsyncIterator[str]:
+    async def event_stream():  # type: ignore[no-untyped-def]
         try:
             while active_connections.get(connection_id, False):
                 # For now, just keep the connection alive
                 # In a real implementation, you'd send actual events here
                 await asyncio.sleep(1)
-                yield ": keep-alive\n\n"
         except Exception:
             pass
         finally:
