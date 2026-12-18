@@ -2,7 +2,7 @@
 
 > **Maintenance notice:** Active maintenance and new releases of `stackhawk-mcp` will end 30 days after this notice release is published. Existing installations and access remain available. For current StackHawk workflows, see the [hawk CLI and Agent Skills Plugin](https://docs.stackhawk.com/ai-security/agent-skills/). These are migration guidance, not a one-for-one replacement for every MCP tool.
 
-**Current Version: 1.3.0**
+**Current Version: 1.3.1**
 _Requires Python 3.10 or higher_
 
 A Model Context Protocol (MCP) server for integrating with StackHawk's security scanning platform. Helps developers set up StackHawk, run security scans, and triage findings to fix vulnerabilities — all from within an LLM-powered IDE or chat.
